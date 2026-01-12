@@ -2,21 +2,85 @@
 
 Code Complete-based software engineering skills for Claude Code.
 
+## What do you want to do?
+
+| I want to... | Guide | See it in action |
+|--------------|-------|------------------|
+| **Fix a bug** | [Debugging Guide](Debugging-a-Bug) | [Picker Focus Bug](Case-Study-Picker-Focus-Bug) |
+| **Write new code** | [Writing Guide](Writing-New-Code) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
+| **Review code** | [Reviewing Guide](Reviewing-Code) | [Picker Text Overflow](Case-Study-Picker-Text-Overflow) |
+| **Plan a feature** | [Planning Guide](Planning-a-Feature) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
+| **Refactor code** | [Refactoring Guide](Refactoring-Code) | — |
+
+## Quick Start
+
+```
+User: Fix this bug - the picker text overflows into the icons
+
+Claude: Let me invoke code-foundations to classify this task.
+
+→ Skill(code-foundations) classifies as DEBUG
+→ Skill(cc-developer-character) checks mindset
+→ Reads code, forms hypothesis, verifies, fixes
+→ Done in 57 seconds
+```
+
+## How It Works
+
+```
+┌─────────────────┐
+│ code-foundations│  ← Always start here
+│   (dispatcher)  │
+└────────┬────────┘
+         │ classifies task
+         ▼
+┌────────────────────────────────────┐
+│  DEBUG → cc-quality-practices      │
+│  WRITE → cc-construction-prereqs   │
+│  REVIEW → cc-quality-practices     │
+│  REFACTOR → cc-refactoring-guidance│
+└────────────────────────────────────┘
+```
+
+The dispatcher routes to the right skill based on what you're doing. Skills chain to other skills as needed.
+
 ## Case Studies
 
-Real-world examples showing how the skills guide debugging and development.
+Real sessions showing the skills in action:
 
-| Case Study | Skill | Description |
-|------------|-------|-------------|
-| [Picker Text Overflow](https://github.com/ryanthedev/code-foundations/blob/main/docs/debug-flow-example-picker-overflow.md) | code-foundations | DEBUG task: Root cause analysis revealed the codebase already had the correct pattern—the fix was applying it consistently. |
-| [Picker Focus Bug](https://github.com/ryanthedev/code-foundations/blob/main/docs/debug-flow-example-picker-focus.md) | code-foundations | DEBUG task: Scientific Debugging Method—hypothesis formation, verification via code search, then targeted fix. |
-| [Window Picker Plan](https://github.com/ryanthedev/code-foundations/blob/main/docs/prerequisites-example-window-picker-plan.md) | cc-construction-prerequisites | PLAN task: Phased implementation plan with checkpoint gates, risk register, and explicit inputs/outputs for each phase. |
+| Case Study | Type | Key Insight |
+|------------|------|-------------|
+| [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis revealed the codebase already had the pattern—apply it consistently |
+| [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific Debugging: hypothesis → verification → targeted fix |
+| [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints, risk register, explicit inputs/outputs |
 
-## Quick Links
+## All Skills
 
-- [README](https://github.com/ryanthedev/code-foundations#readme)
-- [Skills List](https://github.com/ryanthedev/code-foundations#skills)
-- [Installation](https://github.com/ryanthedev/code-foundations#installation)
+| Skill | Purpose |
+|-------|---------|
+| **code-foundations** | Master dispatcher - routes to appropriate skill |
+| **cc-developer-character** | Mindset check before acting |
+| **cc-construction-prerequisites** | Requirements and planning before coding |
+| **cc-pseudocode-programming** | Design routines with pseudocode first |
+| **cc-quality-practices** | Reviews, testing, debugging |
+| **cc-routine-and-class-design** | High-quality interfaces |
+| **cc-control-flow-quality** | Clean control structures |
+| **cc-data-organization** | Variables, naming, types |
+| **cc-defensive-programming** | Error handling, robustness |
+| **cc-code-layout-and-style** | Formatting, self-documenting code |
+| **cc-refactoring-guidance** | Safe refactoring strategies |
+| **cc-integration-practices** | Integration and builds |
+| **cc-performance-tuning** | Measure-first optimization |
+
+## Installation
+
+```bash
+# Add marketplace
+/plugin marketplace add ryanthedev/rtd-claude-inn
+
+# Install plugin
+/plugin install code-foundations@rtd
+```
 
 ## Source
 
