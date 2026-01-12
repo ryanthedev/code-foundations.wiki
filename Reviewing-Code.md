@@ -37,6 +37,7 @@ Claude will:
 
 ## See It In Action
 
+- [Picker History Review](Case-Study-Picker-History-Review) ⭐ - Multi-skill chaining found ID collision risk, 4 violations with fixes
 - [Picker Text Overflow](Case-Study-Picker-Text-Overflow) - Root cause analysis identified pattern inconsistency
 
 ## Skills Involved
