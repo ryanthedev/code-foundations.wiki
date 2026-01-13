@@ -2,104 +2,6 @@
 
 Code Complete-based software engineering skills for Claude Code.
 
-## Quick Example
-
-**Question:**
-> "The picker text is overflowing into the icons on the right side"
-
-**Result with code-foundations:**
-```
-Step 1: Task Classification
-  → DEBUG (signals: "overflowing", visual bug)
-
-Step 2: Developer Character Check ✓
-
-Step 3: Root Cause Analysis
-  | Location        | Uses maxWidth? |
-  |-----------------|----------------|
-  | ResultRow       | ✓ maxWidth set |
-  | PickerTextField | ✗ No maxWidth  |
-
-  Root cause: PickerTextField missing the pattern already used elsewhere.
-
-Step 4: Surgical Fix
-  → Add maxWidth: "calc(100% - iconSpace)" to PickerTextField
-  → Done in 57 seconds
-```
-
-Each skill follows this pattern: **classify task → check mindset → apply methodology → verify**.
-
----
-
-## What do you want to do?
-
-| I want to... | Guide | See it in action |
-|--------------|-------|------------------|
-| **Fix a bug** | [Debugging Guide](Debugging-a-Bug) | [Picker Focus Bug](Case-Study-Picker-Focus-Bug) |
-| **Write new code** | [Writing Guide](Writing-New-Code) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
-| **Review code** | [Reviewing Guide](Reviewing-Code) | [Picker History Review](Case-Study-Picker-History-Review) |
-| **Plan a feature** | [Planning Guide](Planning-a-Feature) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
-| **Refactor code** | [Refactoring Guide](Refactoring-Code) | [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) |
-
----
-
-## Skills
-
-| Skill | Purpose | Triggers |
-|-------|---------|----------|
-| **code-foundations** | Master dispatcher | any code task |
-| **cc-developer-character** | Mindset and discipline | stuck debugging, tempted to skip steps |
-| **cc-construction-prerequisites** | Requirements and planning | new project, "are we ready?" |
-| **cc-pseudocode-programming** | Design routines first | new function, where to start |
-| **cc-quality-practices** | Reviews, testing, debugging | review, debug, test |
-| **cc-routine-and-class-design** | High-quality interfaces | new class, parameter counts |
-| **cc-control-flow-quality** | Clean control structures | nested logic, complexity |
-| **cc-data-organization** | Variables, naming, types | naming, variable scope |
-| **cc-defensive-programming** | Error handling | validation, exceptions |
-| **cc-code-layout-and-style** | Formatting and comments | style, readability |
-| **cc-refactoring-guidance** | Safe refactoring | refactor, clean up |
-| **cc-integration-practices** | Integration and builds | merge, integration |
-| **cc-performance-tuning** | Measure-first optimization | slow, performance |
-
-## Skill Chain
-
-The skills chain together based on task type:
-
-```
-code-foundations (dispatcher)
-       │
-       ├── DEBUG ──→ cc-developer-character ──→ cc-quality-practices
-       │                                              │
-       │                                              └── Scientific Method
-       │                                                  (hypothesis → verify → fix)
-       │
-       ├── WRITE ──→ cc-developer-character ──→ cc-construction-prerequisites
-       │                                              │
-       │                                              └── cc-pseudocode-programming
-       │                                                  (design before code)
-       │
-       ├── REVIEW ─→ cc-quality-practices ──→ cc-routine-and-class-design
-       │                                              │
-       │                                              └── CHECKER mode
-       │                                                  (violations, warnings)
-       │
-       └── REFACTOR → cc-developer-character ──→ cc-refactoring-guidance
-                                                      │
-                                                      └── cc-control-flow-quality (CHECKER)
-                                                          cc-routine-and-class-design (CHECKER)
-```
-
-## Examples
-
-| Example | Type | Shows |
-|---------|------|-------|
-| [Picker History Review](Case-Study-Picker-History-Review) ⭐ | REVIEW | Multi-skill chaining, 4 violations, 3 warnings |
-| [Border Cleanup](Case-Study-Border-Cleanup) | REFACTOR | CHECKER gates, McCabe complexity |
-| [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) | REFACTOR | Discipline recovery, systematic removal |
-| [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis, pattern matching |
-| [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific debugging method |
-| [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints |
-
 ## How It Works
 
 ### DEBUG
@@ -135,6 +37,85 @@ User: "Clean up this code"
   → CHECKER gates verify quality preserved
 ```
 
+---
+
+## Skills
+
+| Skill | Purpose | Triggers |
+|-------|---------|----------|
+| **code-foundations** | Master dispatcher | any code task |
+| **cc-developer-character** | Mindset and discipline | stuck debugging, tempted to skip steps |
+| **cc-construction-prerequisites** | Requirements and planning | new project, "are we ready?" |
+| **cc-pseudocode-programming** | Design routines first | new function, where to start |
+| **cc-quality-practices** | Reviews, testing, debugging | review, debug, test |
+| **cc-routine-and-class-design** | High-quality interfaces | new class, parameter counts |
+| **cc-control-flow-quality** | Clean control structures | nested logic, complexity |
+| **cc-data-organization** | Variables, naming, types | naming, variable scope |
+| **cc-defensive-programming** | Error handling | validation, exceptions |
+| **cc-code-layout-and-style** | Formatting and comments | style, readability |
+| **cc-refactoring-guidance** | Safe refactoring | refactor, clean up |
+| **cc-integration-practices** | Integration and builds | merge, integration |
+| **cc-performance-tuning** | Measure-first optimization | slow, performance |
+
+---
+
+## Example
+
+**Question:**
+> "The picker text is overflowing into the icons on the right side"
+
+**Result:**
+```
+Step 1: Task Classification
+  → DEBUG (signals: "overflowing", visual bug)
+
+Step 2: Developer Character Check ✓
+
+Step 3: Root Cause Analysis
+  | Location        | Uses maxWidth? |
+  |-----------------|----------------|
+  | ResultRow       | ✓ maxWidth set |
+  | PickerTextField | ✗ No maxWidth  |
+
+  Root cause: PickerTextField missing the pattern already used elsewhere.
+
+Step 4: Surgical Fix
+  → Add maxWidth: "calc(100% - iconSpace)" to PickerTextField
+  → Done in 57 seconds
+```
+
+---
+
+## Skill Chain
+
+The skills chain together based on task type:
+
+```
+code-foundations (dispatcher)
+       │
+       ├── DEBUG ──→ cc-developer-character ──→ cc-quality-practices
+       │                                              │
+       │                                              └── Scientific Method
+       │                                                  (hypothesis → verify → fix)
+       │
+       ├── WRITE ──→ cc-developer-character ──→ cc-construction-prerequisites
+       │                                              │
+       │                                              └── cc-pseudocode-programming
+       │                                                  (design before code)
+       │
+       ├── REVIEW ─→ cc-quality-practices ──→ cc-routine-and-class-design
+       │                                              │
+       │                                              └── CHECKER mode
+       │                                                  (violations, warnings)
+       │
+       └── REFACTOR → cc-developer-character ──→ cc-refactoring-guidance
+                                                      │
+                                                      └── cc-control-flow-quality (CHECKER)
+                                                          cc-routine-and-class-design (CHECKER)
+```
+
+---
+
 ## Installation
 
 ```bash
@@ -147,6 +128,29 @@ User: "Clean up this code"
 # Update to latest
 /plugin update code-foundations@rtd
 ```
+
+---
+
+## What do you want to do?
+
+| I want to... | Guide | See it in action |
+|--------------|-------|------------------|
+| **Fix a bug** | [Debugging Guide](Debugging-a-Bug) | [Picker Focus Bug](Case-Study-Picker-Focus-Bug) |
+| **Write new code** | [Writing Guide](Writing-New-Code) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
+| **Review code** | [Reviewing Guide](Reviewing-Code) | [Picker History Review](Case-Study-Picker-History-Review) |
+| **Plan a feature** | [Planning Guide](Planning-a-Feature) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
+| **Refactor code** | [Refactoring Guide](Refactoring-Code) | [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) |
+
+## Case Studies
+
+| Example | Type | Shows |
+|---------|------|-------|
+| [Picker History Review](Case-Study-Picker-History-Review) ⭐ | REVIEW | Multi-skill chaining, 4 violations, 3 warnings |
+| [Border Cleanup](Case-Study-Border-Cleanup) | REFACTOR | CHECKER gates, McCabe complexity |
+| [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) | REFACTOR | Discipline recovery, systematic removal |
+| [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis, pattern matching |
+| [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific debugging method |
+| [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints |
 
 ## Source
 
