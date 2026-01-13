@@ -143,14 +143,17 @@ code-foundations (dispatcher)
 
 ## Case Studies
 
-| Example | Type | Shows |
-|---------|------|-------|
-| [Picker History Review](Case-Study-Picker-History-Review) ⭐ | REVIEW | Multi-skill chaining, 4 violations, 3 warnings |
-| [Border Cleanup](Case-Study-Border-Cleanup) | REFACTOR | CHECKER gates, McCabe complexity |
-| [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) | REFACTOR | Discipline recovery, systematic removal |
-| [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis, pattern matching |
-| [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific debugging method |
-| [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints |
+Ranked by how well they demonstrate the skills:
+
+| # | Example | Type | Shows |
+|---|---------|------|-------|
+| 1 | [Picker History Review](Case-Study-Picker-History-Review) ⭐ | REVIEW | Multi-skill chaining, 4 violations, 3 warnings |
+| 2 | [Comment Renumbering](Case-Study-Comment-Renumbering) | REFACTOR | Most concise—systematic table, one change at a time |
+| 3 | [Border Cleanup](Case-Study-Border-Cleanup) | REFACTOR | CHECKER gates, McCabe complexity |
+| 4 | [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis, pattern matching |
+| 5 | [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) | REFACTOR | Discipline recovery, systematic removal |
+| 6 | [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific debugging method |
+| 7 | [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints |
 
 ## Source
 

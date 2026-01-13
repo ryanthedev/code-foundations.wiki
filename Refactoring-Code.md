@@ -41,6 +41,7 @@ Claude will:
 
 ## See It In Action
 
+- [Comment Renumbering](Case-Study-Comment-Renumbering) - Most concise example—systematic table, one change at a time
 - [Border Cleanup](Case-Study-Border-Cleanup) - Post-refactoring CHECKER gates verify McCabe complexity, cohesion, and design compliance
 - [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) - Discipline recovery—user intervention triggered honest self-assessment and systematic feature removal
 
