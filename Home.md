@@ -2,78 +2,138 @@
 
 Code Complete-based software engineering skills for Claude Code.
 
+## Quick Example
+
+**Question:**
+> "The picker text is overflowing into the icons on the right side"
+
+**Result with code-foundations:**
+```
+Step 1: Task Classification
+  → DEBUG (signals: "overflowing", visual bug)
+
+Step 2: Developer Character Check ✓
+
+Step 3: Root Cause Analysis
+  | Location        | Uses maxWidth? |
+  |-----------------|----------------|
+  | ResultRow       | ✓ maxWidth set |
+  | PickerTextField | ✗ No maxWidth  |
+
+  Root cause: PickerTextField missing the pattern already used elsewhere.
+
+Step 4: Surgical Fix
+  → Add maxWidth: "calc(100% - iconSpace)" to PickerTextField
+  → Done in 57 seconds
+```
+
+Each skill follows this pattern: **classify task → check mindset → apply methodology → verify**.
+
+---
+
 ## What do you want to do?
 
 | I want to... | Guide | See it in action |
 |--------------|-------|------------------|
 | **Fix a bug** | [Debugging Guide](Debugging-a-Bug) | [Picker Focus Bug](Case-Study-Picker-Focus-Bug) |
 | **Write new code** | [Writing Guide](Writing-New-Code) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
-| **Review code** | [Reviewing Guide](Reviewing-Code) | [Picker Text Overflow](Case-Study-Picker-Text-Overflow) |
+| **Review code** | [Reviewing Guide](Reviewing-Code) | [Picker History Review](Case-Study-Picker-History-Review) |
 | **Plan a feature** | [Planning Guide](Planning-a-Feature) | [Window Picker Plan](Case-Study-Window-Picker-Plan) |
-| **Refactor code** | [Refactoring Guide](Refactoring-Code) | — |
+| **Refactor code** | [Refactoring Guide](Refactoring-Code) | [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) |
 
-## Quick Start
+---
+
+## Skills
+
+| Skill | Purpose | Triggers |
+|-------|---------|----------|
+| **code-foundations** | Master dispatcher | any code task |
+| **cc-developer-character** | Mindset and discipline | stuck debugging, tempted to skip steps |
+| **cc-construction-prerequisites** | Requirements and planning | new project, "are we ready?" |
+| **cc-pseudocode-programming** | Design routines first | new function, where to start |
+| **cc-quality-practices** | Reviews, testing, debugging | review, debug, test |
+| **cc-routine-and-class-design** | High-quality interfaces | new class, parameter counts |
+| **cc-control-flow-quality** | Clean control structures | nested logic, complexity |
+| **cc-data-organization** | Variables, naming, types | naming, variable scope |
+| **cc-defensive-programming** | Error handling | validation, exceptions |
+| **cc-code-layout-and-style** | Formatting and comments | style, readability |
+| **cc-refactoring-guidance** | Safe refactoring | refactor, clean up |
+| **cc-integration-practices** | Integration and builds | merge, integration |
+| **cc-performance-tuning** | Measure-first optimization | slow, performance |
+
+## Skill Chain
+
+The skills chain together based on task type:
 
 ```
-User: Fix this bug - the picker text overflows into the icons
-
-Claude: Let me invoke code-foundations to classify this task.
-
-→ Skill(code-foundations) classifies as DEBUG
-→ Skill(cc-developer-character) checks mindset
-→ Reads code, forms hypothesis, verifies, fixes
-→ Done in 57 seconds
+code-foundations (dispatcher)
+       │
+       ├── DEBUG ──→ cc-developer-character ──→ cc-quality-practices
+       │                                              │
+       │                                              └── Scientific Method
+       │                                                  (hypothesis → verify → fix)
+       │
+       ├── WRITE ──→ cc-developer-character ──→ cc-construction-prerequisites
+       │                                              │
+       │                                              └── cc-pseudocode-programming
+       │                                                  (design before code)
+       │
+       ├── REVIEW ─→ cc-quality-practices ──→ cc-routine-and-class-design
+       │                                              │
+       │                                              └── CHECKER mode
+       │                                                  (violations, warnings)
+       │
+       └── REFACTOR → cc-developer-character ──→ cc-refactoring-guidance
+                                                      │
+                                                      └── cc-control-flow-quality (CHECKER)
+                                                          cc-routine-and-class-design (CHECKER)
 ```
+
+## Examples
+
+| Example | Type | Shows |
+|---------|------|-------|
+| [Picker History Review](Case-Study-Picker-History-Review) ⭐ | REVIEW | Multi-skill chaining, 4 violations, 3 warnings |
+| [Border Cleanup](Case-Study-Border-Cleanup) | REFACTOR | CHECKER gates, McCabe complexity |
+| [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) | REFACTOR | Discipline recovery, systematic removal |
+| [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis, pattern matching |
+| [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific debugging method |
+| [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints |
 
 ## How It Works
 
+### DEBUG
 ```
-┌─────────────────┐
-│ code-foundations│  ← Always start here
-│   (dispatcher)  │
-└────────┬────────┘
-         │ classifies task
-         ▼
-┌────────────────────────────────────┐
-│  DEBUG → cc-quality-practices      │
-│  WRITE → cc-construction-prereqs   │
-│  REVIEW → cc-quality-practices     │
-│  REFACTOR → cc-refactoring-guidance│
-└────────────────────────────────────┘
+User: "X isn't working"
+  → code-foundations classifies as DEBUG
+  → cc-developer-character checks mindset
+  → cc-quality-practices: hypothesis → verify → fix
 ```
 
-The dispatcher routes to the right skill based on what you're doing. Skills chain to other skills as needed.
+### WRITE
+```
+User: "Build feature X"
+  → code-foundations classifies as WRITE
+  → cc-construction-prerequisites: requirements check
+  → cc-pseudocode-programming: design first
+  → CHECKER gates before done
+```
 
-## Case Studies
+### REVIEW
+```
+User: "Review this code"
+  → cc-quality-practices (CHECKER mode)
+  → cc-routine-and-class-design (CHECKER mode)
+  → Output: violations, warnings, fixes
+```
 
-Real sessions showing the skills in action:
-
-| Case Study | Type | Key Insight |
-|------------|------|-------------|
-| [Picker History Review](Case-Study-Picker-History-Review) ⭐ | REVIEW | Multi-skill chaining found ID collision risk, 4 violations, 3 warnings with fixes |
-| [Border Cleanup](Case-Study-Border-Cleanup) | REFACTOR | Post-refactoring CHECKER gates verify McCabe complexity and cohesion |
-| [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) | REFACTOR | Discipline recovery—user intervention triggered honest self-assessment |
-| [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis revealed the codebase already had the pattern—apply it consistently |
-| [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific Debugging: hypothesis → verification → targeted fix |
-| [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints, risk register, explicit inputs/outputs |
-
-## All Skills
-
-| Skill | Purpose |
-|-------|---------|
-| **code-foundations** | Master dispatcher - routes to appropriate skill |
-| **cc-developer-character** | Mindset check before acting |
-| **cc-construction-prerequisites** | Requirements and planning before coding |
-| **cc-pseudocode-programming** | Design routines with pseudocode first |
-| **cc-quality-practices** | Reviews, testing, debugging |
-| **cc-routine-and-class-design** | High-quality interfaces |
-| **cc-control-flow-quality** | Clean control structures |
-| **cc-data-organization** | Variables, naming, types |
-| **cc-defensive-programming** | Error handling, robustness |
-| **cc-code-layout-and-style** | Formatting, self-documenting code |
-| **cc-refactoring-guidance** | Safe refactoring strategies |
-| **cc-integration-practices** | Integration and builds |
-| **cc-performance-tuning** | Measure-first optimization |
+### REFACTOR
+```
+User: "Clean up this code"
+  → cc-refactoring-guidance: plan steps
+  → Execute one change at a time
+  → CHECKER gates verify quality preserved
+```
 
 ## Installation
 
@@ -83,6 +143,9 @@ Real sessions showing the skills in action:
 
 # Install plugin
 /plugin install code-foundations@rtd
+
+# Update to latest
+/plugin update code-foundations@rtd
 ```
 
 ## Source
