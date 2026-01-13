@@ -14,6 +14,7 @@
 **Case Studies**
 - [Picker History Review](Case-Study-Picker-History-Review) ⭐
 - [Border Cleanup](Case-Study-Border-Cleanup)
+- [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal)
 - [Picker Text Overflow](Case-Study-Picker-Text-Overflow)
 - [Picker Focus Bug](Case-Study-Picker-Focus-Bug)
 - [Window Picker Plan](Case-Study-Window-Picker-Plan)

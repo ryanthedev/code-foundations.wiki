@@ -52,6 +52,7 @@ Real sessions showing the skills in action:
 |------------|------|-------------|
 | [Picker History Review](Case-Study-Picker-History-Review) ⭐ | REVIEW | Multi-skill chaining found ID collision risk, 4 violations, 3 warnings with fixes |
 | [Border Cleanup](Case-Study-Border-Cleanup) | REFACTOR | Post-refactoring CHECKER gates verify McCabe complexity and cohesion |
+| [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) | REFACTOR | Discipline recovery—user intervention triggered honest self-assessment |
 | [Picker Text Overflow](Case-Study-Picker-Text-Overflow) | DEBUG | Root cause analysis revealed the codebase already had the pattern—apply it consistently |
 | [Picker Focus Bug](Case-Study-Picker-Focus-Bug) | DEBUG | Scientific Debugging: hypothesis → verification → targeted fix |
 | [Window Picker Plan](Case-Study-Window-Picker-Plan) | PLAN | Phased plan with checkpoints, risk register, explicit inputs/outputs |

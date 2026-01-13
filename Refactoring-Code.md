@@ -42,13 +42,14 @@ Claude will:
 ## See It In Action
 
 - [Border Cleanup](Case-Study-Border-Cleanup) - Post-refactoring CHECKER gates verify McCabe complexity, cohesion, and design compliance
+- [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal) - Discipline recovery—user intervention triggered honest self-assessment and systematic feature removal
 
 ## Skills Involved
 
 | Skill | Role |
 |-------|------|
 | code-foundations | Classifies task as REFACTOR |
-| cc-developer-character | "Don't mix refactoring with features" mindset |
-| cc-refactoring-guidance | Safe refactoring strategies |
+| cc-developer-character | Self-assessment, discipline enforcement, "Don't mix refactoring with features" |
+| cc-refactoring-guidance | Safe refactoring strategies, systematic removal plans |
 | cc-control-flow-quality | Validates improved structure (CHECKER) |
 | cc-routine-and-class-design | Validates new interfaces (CHECKER) |
