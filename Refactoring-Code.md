@@ -39,6 +39,10 @@ Claude will:
 4. Make incremental changes with tests between
 5. Verify behavior unchanged
 
+## See It In Action
+
+- [Border Cleanup](Case-Study-Border-Cleanup) - Post-refactoring CHECKER gates verify McCabe complexity, cohesion, and design compliance
+
 ## Skills Involved
 
 | Skill | Role |
