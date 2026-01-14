@@ -14,6 +14,7 @@
 **Case Studies**
 - [Picker History Review](Case-Study-Picker-History-Review) ⭐
 - [Comment Renumbering](Case-Study-Comment-Renumbering)
+- [Critical Path Review](Case-Study-Critical-Path-Review)
 - [Border Cleanup](Case-Study-Border-Cleanup)
 - [Picker Text Overflow](Case-Study-Picker-Text-Overflow)
 - [Tab Indicator Removal](Case-Study-Tab-Indicator-Removal)
